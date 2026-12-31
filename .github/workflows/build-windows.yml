@@ -1,0 +1,43 @@
+name: Build CYBER PAINTER VST3 (Windows x64)
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-2022
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure CMake (Visual Studio 2022 x64)
+        run: cmake -B build -G "Visual Studio 17 2022" -A x64 -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build VST3 Release
+        run: cmake --build build --config Release --target CyberPainter_VST3 --parallel
+
+      - name: Verify and Package Release
+        shell: pwsh
+        run: |
+          $vst3Path = "build/CyberPainter_artefacts/Release/VST3/CYBER PAINTER.vst3"
+          if (-not (Test-Path $vst3Path)) {
+            Write-Host "ERROR: VST3 artifact not found at $vst3Path"
+            Get-ChildItem -Path build -Recurse | Select-Object FullName
+            exit 1
+          }
+          New-Item -ItemType Directory -Force -Path release_package | Out-Null
+          Copy-Item -Recurse -Force $vst3Path "release_package/CYBER PAINTER.vst3"
+          if (Test-Path "Presets") { Copy-Item -Recurse -Force "Presets" "release_package/Presets" }
+          if (Test-Path "LEEME.md") { Copy-Item -Force "LEEME.md" "release_package/LEEME.md" }
+          Write-Host "Release package prepared successfully:"
+          Get-ChildItem -Path release_package -Recurse | Select-Object FullName
+
+      - name: Upload VST3 Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CYBER_PAINTER_VST3_Windows_x64
+          path: release_package/
+          if-no-files-found: error
