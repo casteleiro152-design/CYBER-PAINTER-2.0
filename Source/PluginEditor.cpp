@@ -700,10 +700,7 @@ CyberPainterAudioProcessorEditor::CyberPainterAudioProcessorEditor (CyberPainter
 {
     setLookAndFeel (&lookAndFeel);
 
-    // Generous default size for comfortable drawing in REAPER + resizable
-    setSize (1280, 760);
-    setResizable (true, true);
-    setResizeLimits (1060, 640, 1920, 1150);
+
 
     // Header: Presets
     addAndMakeVisible (prevPresetBtn);
@@ -950,6 +947,13 @@ CyberPainterAudioProcessorEditor::CyberPainterAudioProcessorEditor (CyberPainter
 
     syncContextualPanelFromEngine();
     updateTransportButtonStates();
+
+    // Generous default size for comfortable drawing in REAPER + resizable
+    // (Must be called AFTER all child components including effectPads are created!)
+    setResizable (true, true);
+    setResizeLimits (1060, 640, 1920, 1150);
+    setSize (1280, 760);
+
     startTimerHz (30);
 }
 
@@ -1196,13 +1200,14 @@ void CyberPainterAudioProcessorEditor::resized()
     auto padsArea = area.removeFromBottom (104);
     int padW = padsArea.getWidth() / 7;
     int padH = padsArea.getHeight() / 2;
-    for (int i = 0; i < cyber::kNumEffects; ++i)
+    for (int i = 0; i < static_cast<int>(effectPads.size()); ++i)
     {
         int row = i / 7;
         int col = i % 7;
-        effectPads[static_cast<size_t>(i)]->setBounds (padsArea.getX() + col * padW,
-                                                       padsArea.getY() + row * padH,
-                                                       padW, padH);
+        if (effectPads[static_cast<size_t>(i)] != nullptr)
+            effectPads[static_cast<size_t>(i)]->setBounds (padsArea.getX() + col * padW,
+                                                           padsArea.getY() + row * padH,
+                                                           padW, padH);
     }
 
     area.removeFromBottom (8);

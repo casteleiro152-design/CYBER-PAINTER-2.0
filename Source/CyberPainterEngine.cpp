@@ -182,6 +182,7 @@ CyberPainterEngine::CyberPainterEngine()
     }
 
     resetVolumeNodes();
+    realtimeDsp.prepare (44100.0, 512);
 }
 
 void CyberPainterEngine::prepare (double sampleRate, int maxBlockSize)
