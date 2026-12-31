@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CyberPainterPreset>
+  <PARAMETERS>
+    <PARAM id="inGain" value="0.0"/>
+    <PARAM id="outGain" value="0.0"/>
+    <PARAM id="smoothMs" value="8.0"/>
+    <PARAM id="snapMode" value="1"/>
+    <PARAM id="originalBypass" value="0"/>
+  </PARAMETERS>
+  <CyberPainterTimeline liveEffect="13">
+    <Blocks/>
+    <VolumeNodes>
+      <Node t="0.0" db="0.0"/>
+      <Node t="1.0" db="0.0"/>
+    </VolumeNodes>
+  </CyberPainterTimeline>
+</CyberPainterPreset>

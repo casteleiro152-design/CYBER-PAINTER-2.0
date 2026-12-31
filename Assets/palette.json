@@ -1,0 +1,13 @@
+{
+  "theme": "CYBER PAINTER 1980s Neon",
+  "background": "#0A0D18",
+  "panel": "#111626",
+  "border": "#28324F",
+  "accents": {
+    "cyan": "#22E4FF",
+    "blue": "#3A7BFF",
+    "purple": "#A84DFF",
+    "magenta": "#FF2EA6",
+    "gold": "#FFB020"
+  }
+}
